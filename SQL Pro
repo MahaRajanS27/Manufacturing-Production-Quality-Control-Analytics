@@ -1,0 +1,399 @@
+create database manufactring;
+use manufactring;
+
+create table products(
+product_id int primary key,
+product_name varchar(100),
+category varchar(50),
+standard_Cost decimal(10,2)
+);
+
+insert into products(product_id,product_name,category,standard_cost)
+values(1,'Gear Assembly','Mechanical',450.00),
+(2,'Brake Pad','Automobile Parts',120.50),
+(3,'Hydraulic Pump','Industrial Equipment',1500.75), 
+(4,'Engine Valve','Automobile Parts',300.00),
+(5,'Control Panel','Electrical',2500.00),
+(6,'Conveyor Belt','Material Handling',800.25);
+
+select*from products;
+
+create table machines(
+machine_id int primary key,
+machine_name varchar(100),
+installation_date date,
+status varchar(50),
+location varchar(100)
+);
+
+insert into machines(machine_id,machine_Name,installation_date,status,location)
+values(101,'CNC Lathe M-101','2022-01-15','Active','Production Floor A'),
+(102,'Hydraulic Press HP-22','2021-06-10','Active','Production Floor B'),
+(103,'Assembly Robot AR-5','2023-03-05','Maintenance','Assembly Unit 1'),
+(104,'Drilling Machine DM-9','2020-11-20','Active','Production Floor A'),
+(105,'Welding Machine WM-14','2019-08-18','Inactive','Welding Section'),
+(106,'Packaging Unit PU-3','2022-09-30','Active','Packaging Section');
+
+select*from machines;
+
+create table workers(
+worker_id int primary key,
+worker_name varchar(100),
+department varchar(100),
+shift varchar(50),
+hire_date date
+);
+
+insert into workers(worker_id,worker_name,department,shift,hire_date)
+values(5001,'Saran','Production','Morning','2021-04-12'),
+(5002,'Praggnanandhaa','Assembly','Night','2022-02-18'),
+(5003,'Abdul Malik','Quality Control','Morning','2020-07-25'),
+(5004,'Sam Raj','Production','Night','2023-01-10'),
+(5005,'Raj Vikram','Maintenance','Morning','2019-09-05'),
+(5006,'Natrajan','Packaging','Night','2022-11-30'),
+(5007,'Venkat','Production','Morning','2021-08-22'),
+(5008,'Lokesh kanagaraj','Quality Control','Afternoon','2020-11-25'),
+(5009,'Murugadoss','Assembly','Afternoon','2022-11-25'),
+(5010,'Shiva','Maintenance','Night','2022-09-25'),
+(5011,'Micheal Rayappan','Quality Control','Morning','2016-07-25'),
+(5012,'Michael Jackson','Quality Control','Afternoon','2018-04-15'),
+(5013,'Arun Kumar','Production','Morning','2021-03-11'),
+(5014,'Karthik','Assembly','Night','2020-06-19'),
+(5015,'Dinesh','Packaging','Afternoon','2022-05-20'),
+(5016,'Sathish','Production','Morning','2019-08-14'),
+(5017,'Vignesh','Maintenance','Night','2021-10-01'),
+(5018,'Praveen','Quality Control','Morning','2020-12-12'),
+(5019,'Ramesh','Production','Afternoon','2018-04-22'),
+(5020,'Gokul','Assembly','Morning','2022-07-17'),
+(5021,'Manoj','Packaging','Night','2021-09-30'),
+(5022,'Hari','Production','Morning','2017-11-05'),
+(5023,'Kiran','Quality Control','Afternoon','2019-02-18'),
+(5024,'Vijay','Maintenance','Night','2020-10-10'),
+(5025,'Ashwin','Production','Morning','2023-01-12'),
+(5026,'Surya','Assembly','Afternoon','2021-06-06'),
+(5027,'Naveen','Packaging','Night','2022-03-15'),
+(5028,'Bharath','Production','Morning','2020-04-27'),
+(5029,'Deepak','Maintenance','Afternoon','2018-09-19'),
+(5030,'Rohit','Quality Control','Morning','2021-12-01'),
+(5031,'Ajay','Production','Night','2019-05-13'),
+(5032,'Sandeep','Assembly','Morning','2020-08-24'),
+(5033,'Varun','Packaging','Afternoon','2022-11-02'),
+(5034,'Mahesh','Production','Morning','2017-03-28'),
+(5035,'Raghu','Maintenance','Night','2018-07-07'),
+(5036,'Anand','Quality Control','Afternoon','2021-01-16'),
+(5037,'Balaji','Production','Morning','2022-06-25'),
+(5038,'Kishore','Assembly','Night','2020-02-14'),
+(5039,'Senthil','Packaging','Morning','2019-12-30'),
+(5040,'Ganesh','Maintenance','Afternoon','2021-04-05');
+
+select*from workers;
+
+create table production(
+production_id int primary key,
+product_id int,
+machine_id int,
+worker_id int,
+production_date date,
+quantity_produced int,
+production_hours decimal(5,2),    
+foreign key (product_id) references products(product_id),
+foreign key (machine_id) references machines(machine_id),
+foreign key (worker_id) references workers(worker_id)
+);
+
+insert into production 
+(production_id,product_id,machine_id,worker_id,production_date,quantity_produced,production_hours)
+values(1,1,101,5001,'2024-01-05',500,8.0),
+(2,2,102,5002,'2024-01-05',350,7.5),
+(3,3,101,5004,'2024-01-06',120,6.0),
+(4,4,104,5001,'2024-01-06',400,8.0),
+(5,5,103,5003,'2024-01-07',80,5.5),
+(6,6,106,5006,'2024-01-07',200,7.0),
+(7,1,101,5001,'2024-02-01',550,8.0),
+(8,2,102,5002,'2024-02-01',300,7.0),
+(9,4,104,5004,'2024-02-02',420,8.0),
+(10,6,106,5006,'2024-02-02',230,7.5),
+(11,1,101,5007,'2024-02-03',480,8.0),
+(12,2,102,5008,'2024-02-03',320,7.5),
+(13,3,103,5009,'2024-02-04',150,6.5),
+(14,4,104,5010,'2024-02-04',410,8.0),
+(15,5,105,5011,'2024-02-05',95,6.0),
+(16,6,106,5012,'2024-02-05',210,7.0),
+(17,1,101,5013,'2024-02-06',530,8.0),
+(18,2,102,5014,'2024-02-06',340,7.5),
+(19,3,103,5015,'2024-02-07',170,6.5),
+(20,4,104,5016,'2024-02-07',390,8.0),
+(21,5,105,5017,'2024-02-08',85,5.5),
+(22,6,106,5018,'2024-02-08',220,7.0),
+(23,1,101,5019,'2024-02-09',560,8.0),
+(24,2,102,5020,'2024-02-09',310,7.0),
+(25,3,103,5021,'2024-02-10',160,6.0),
+(26,4,104,5022,'2024-02-10',430,8.0),
+(27,5,105,5023,'2024-02-11',90,5.5),
+(28,6,106,5024,'2024-02-11',240,7.5),
+(29,1,101,5025,'2024-02-12',520,8.0),
+(30,2,102,5026,'2024-02-12',330,7.0);
+
+select*from production;  
+
+create table quality_check(
+qc_id int primary key,
+production_id int,
+defective_units int,
+passed_units int,
+inspection_date date,
+inspector_name varchar(100)
+); 
+
+insert into quality_check(qc_id,production_id,defective_units,passed_units,inspection_date,inspector_name) 
+values(1,1,65,195,'2026-02-01','Saran'),
+(2,2,68,192,'2026-02-02','Ram Kumar'),
+(3,1,63,197,'2026-02-03','Deepak'),
+(4,4,61,190,'2026-02-04','Micheal Jousha'),
+(5,5,66,194,'2026-02-05','Kiran'),
+(6,6,64,196,'2026-02-06','Kamaleesh'),
+(7,7,70,210,'2026-02-07','Arun'),
+(8,8,55,245,'2026-02-08','Praveen'),
+(9,9,60,260,'2026-02-09','Lokesh'),
+(10,10,58,272,'2026-02-10','Vignesh'),
+(11,11,62,218,'2026-02-11','Karthik'),
+(12,12,50,250,'2026-02-12','Dinesh'),
+(13,13,45,255,'2026-02-13','Sathish'),
+(14,14,59,241,'2026-02-14','Manoj'),
+(15,15,63,237,'2026-02-15','Hari'),
+(16,16,52,248,'2026-02-16','Naveen'),
+(17,17,61,239,'2026-02-17','Ajay'),
+(18,18,56,244,'2026-02-18','Ramesh'),
+(19,19,48,252,'2026-02-19','Gokul'),
+(20,20,57,243,'2026-02-20','Surya'),
+(21,21,66,234,'2026-02-21','Ashwin'),
+(22,22,54,246,'2026-02-22','Varun'),
+(23,23,49,251,'2026-02-23','Balaji'),
+(24,24,58,242,'2026-02-24','Anand'),
+(25,25,62,238,'2026-02-25','Mahesh'),
+(26,26,53,247,'2026-02-26','Rohit'),
+(27,27,47,253,'2026-02-27','Kishore'),
+(28,28,60,240,'2026-02-28','Senthil'),
+(29,29,55,245,'2026-03-01','Ganesh'),
+(30,30,51,249,'2026-03-02','Bharath');
+
+select*from quality_check;
+
+create table defect_details(
+defect_id int primary key,
+qc_id int,
+defect_type varchar(100),
+defect_count int
+);
+
+insert into defect_details(defect_id,qc_id,defect_type,defect_count)
+values(1,1,'Surface Crack',2),
+(2,2,'Color Mismatch',3),
+(3,3,'Dimension Error',5),
+(4,4,'Loose Fitting',3),
+(5,5,'Overheating Issue',6),
+(6,6,'Packaging Damage',4),
+(7,7,'Surface Crack',3),
+(8,8,'Color Mismatch',2),
+(9,9,'Dimension Error',4),
+(10,10,'Loose Fitting',2),
+(11,11,'Overheating Issue',5),
+(12,12,'Packaging Damage',3),
+(13,13,'Surface Crack',2),
+(14,14,'Color Mismatch',4),
+(15,15,'Dimension Error',3),
+(16,16,'Loose Fitting',2),
+(17,17,'Overheating Issue',4),
+(18,18,'Packaging Damage',3);
+
+select*from defect_details;
+
+create table profit(
+profit_id int primary key,
+month_name varchar(20),
+year int,
+total_revenue decimal(12,2),
+total_cost decimal(12,2),
+net_profit decimal(12,2)
+);
+
+insert into profit(profit_id,month_name,year,total_revenue,total_cost,net_profit)
+values(1,'February',2024,1000000,750000,250000),
+(2,'March',2024,1050000,780000,270000),
+(3,'April',2024,1100000,800000,300000),
+(4,'May',2024,1150000,820000,330000),
+(5,'June',2024,1200000,850000,350000),
+(6,'July',2024,1250000,870000,380000),
+(7,'August',2024,1300000,900000,400000),
+(8,'September',2024,1350000,920000,430000),
+(9,'October',2024,1400000,950000,450000),
+(10,'November',2024,1450000,980000,470000),
+(11,'December',2024,1500000,1000000,500000),
+(12,'January',2025,1550000,1020000,530000),
+(13,'February',2025,1200000,900000,300000),
+(14,'March',2025,1350000,950000,400000),
+(15,'April',2025,1280000,920000,360000),
+(16,'May',2025,1420000,980000,440000),
+(17,'June',2025,1500000,1000000,500000),
+(18,'July',2025,1550000,1050000,500000),
+(19,'August',2025,1600000,1080000,520000),
+(20,'September',2025,1700000,1120000,580000),
+(21,'October',2025,1800000,1200000,600000),
+(22,'November',2025,1750000,1180000,570000),
+(23,'December',2025,1900000,1250000,650000),
+(24,'January',2026,2000000,1300000,700000);
+
+select*from profit;
+
+create table orders(
+order_id int primary key,
+product_id int,
+total_orders int,
+remaining_orders int,
+delivery_date date
+);
+ 
+insert into orders(order_id,product_id,total_orders,remaining_orders,delivery_date)
+values(4801,1001,500,120,'2026-03-10'),
+(4802,1002,300,50,'2026-03-12'),
+(4803,1003,200,30,'2026-03-14'),
+(4804,1004,450,100,'2026-03-16'),
+(4805,1005,150,20,'2026-03-18'),
+(4806,1006,600,200,'2026-03-20'),
+(4807,1001,400,80,'2026-03-22'),
+(4808,1002,350,60,'2026-03-24'),
+(4809,1003,250,40,'2026-03-26'),
+(4810,1004,500,120,'2026-03-28'),
+(4811,1005,180,30,'2026-03-30'),
+(4812,1006,620,180,'2026-04-01'),
+(4813,1001,450,100,'2026-04-03'),
+(4814,1002,320,50,'2026-04-05'),
+(4815,1003,210,35,'2026-04-07'),
+(4816,1004,470,90,'2026-04-09'),
+(4817,1005,160,25,'2026-04-11'),
+(4818,1006,610,150,'2026-04-13'),
+(4819,1001,500,120,'2026-04-15'),
+(4820,1002,300,45,'2026-04-17'),
+(4821,1003,230,30,'2026-04-19'),
+(4822,1004,480,100,'2026-04-21'),
+(4823,1005,170,20,'2026-04-23'),
+(4824,1006,600,160,'2026-04-25'),
+(4825,1001,420,90,'2026-04-27');
+
+select*from orders;
+
+alter table workers
+add phone_number varchar(15);
+
+update workers set phone_number=9876543210 where worker_id=5001;
+update workers set phone_number=9876543211 where worker_id=5002;
+update workers set phone_number=9876543212 where worker_id=5003;
+update workers set phone_number=9876543213 where worker_id=5004;
+update workers set phone_number=9876543214 where worker_id=5005;
+update workers set phone_number=9876548714 where worker_id=5006;
+update workers set phone_number=9876565210 where worker_id=5007;
+update workers set phone_number=9876535211 where worker_id=5008;
+update workers set phone_number=7876543212 where worker_id=5009;
+update workers set phone_number=9176543213 where worker_id=5010;
+update workers set phone_number=6976543214 where worker_id=5011;
+update workers set phone_number=6576548714 where worker_id=5012;
+update workers set phone_number=7876543210 where worker_id=5013;
+update workers set phone_number=8476543211 where worker_id=5014;
+update workers set phone_number=7876543212 where worker_id=5015;
+update workers set phone_number=8976543213 where worker_id=5016;
+update workers set phone_number=7776543214 where worker_id=5017;
+update workers set phone_number=7576548714 where worker_id=5018;
+update workers set phone_number=6176543210 where worker_id=5019;
+update workers set phone_number=9896543211 where worker_id=5020;
+update workers set phone_number=6676543212 where worker_id=5021;
+update workers set phone_number=4776543213 where worker_id=5022;
+update workers set phone_number=8076543214 where worker_id=5023;
+update workers set phone_number=7376548714 where worker_id=5024;
+update workers set phone_number=5176543210 where worker_id=5025;
+update workers set phone_number=8276543211 where worker_id=5026;
+update workers set phone_number=7776543212 where worker_id=5027;
+update workers set phone_number=6576543213 where worker_id=5028;
+update workers set phone_number=8976543214 where worker_id=5029;
+update workers set phone_number=7376548714 where worker_id=5030;
+update workers set phone_number=8076543210 where worker_id=5031;
+update workers set phone_number=5876543211 where worker_id=5032;
+update workers set phone_number=6976543212 where worker_id=5033;
+update workers set phone_number=4676543213 where worker_id=5034;
+update workers set phone_number=4476543214 where worker_id=5035;
+update workers set phone_number=8776548714 where worker_id=5036;
+update workers set phone_number=6776543210 where worker_id=5037;
+update workers set phone_number=9976543211 where worker_id=5038;
+update workers set phone_number=8976543212 where worker_id=5039;
+update workers set phone_number=9896543213 where worker_id=5040;
+
+create table production_trigger_log(
+log_id int auto_increment primary key,
+production_id int,
+product_id int,
+machine_id int,
+worker_id int,
+quantity_produced int,
+action_type varchar(50),
+action_date timestamp default current_timestamp
+);
+
+DELIMITER //
+
+create trigger production_insert_trigger
+after insert on production
+for each row
+begin
+ insert into production_trigger_log
+(production_id,product_id,machine_id,worker_id,quantity_produced,action_type)
+values
+(new.production_id,new.product_id,new.machine_id,new.worker_id,new.quantity_produced,'INSERT');
+end //
+
+DELIMITER ;
+
+insert into production(production_id,product_id,machine_id,worker_id,production_date,quantity_produced,production_hours)
+values(31, 1, 101, 5001, '2026-03-08', 600, 8.0);
+
+select*from production_trigger_log;
+
+select count(*) as remaining_orders from orders;
+select sum(remaining_orders) from orders; 
+select avg(total_orders) from orders;
+select min(net_profit) from profit;
+select max(net_profit) from profit;
+
+select
+p.product_name,
+m.machine_name,
+w.worker_name,
+pr.production_date,
+pr.quantity_produced,
+qc.defective_units
+from production pr
+join products p on pr.product_id = p.product_id
+join machines m on pr.machine_id = m.machine_id
+join workers w on pr.worker_id = w.worker_id
+join quality_check qc on pr.production_id = qc.production_id;
+
+select*from production
+order by quantity_produced desc;
+
+select*from production
+order by quantity_produced asc;
+
+DELIMITER //
+
+create function pending_orders(p_id int)
+returns int
+deterministic
+begin
+declare remaining int;
+select sum(remaining_orders)
+into remaining
+from orders
+where product_id = p_id;
+return remaining;
+end //
+
+DELIMITER ;
+select product_name, pending_orders(product_id)from products;
